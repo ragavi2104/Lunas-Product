@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Luna's Product</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 20% 10%,
+                    rgba(0,119,255,0.13),
+                    transparent 30%
+                ),
+                #05080d;
+
+            color: white;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            height: 78px;
+            padding: 0 7%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: rgba(5,8,13,0.95);
+
+            border-bottom: 1px solid rgba(0,140,255,0.2);
+
+            position: sticky;
+            top: 0;
+            z-index: 10;
+
+            backdrop-filter: blur(14px);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+
+            font-size: 27px;
+            font-weight: 700;
+
+            color: white;
+        }
+
+        .logo span {
+            color: #168cff;
+
+            font-size: 32px;
+
+            text-shadow:
+                0 0 15px rgba(22,140,255,0.8);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+
+            color: #dcecff;
+
+            background: rgba(0,119,255,0.1);
+
+            border: 1px solid rgba(0,140,255,0.25);
+
+            padding: 10px 17px;
+
+            border-radius: 25px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #087cff;
+
+            color: white;
+
+            box-shadow:
+                0 0 20px rgba(8,124,255,0.35);
+
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+
+        .hero {
+            text-align: center;
+
+            padding: 90px 20px 60px;
+        }
+
+        .hero-icon {
+            font-size: 45px;
+
+            color: #168cff;
+
+            margin-bottom: 15px;
+
+            text-shadow:
+                0 0 25px rgba(22,140,255,0.8);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+
+            font-size: 52px;
+
+            color: white;
+
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #168cff;
+
+            text-shadow:
+                0 0 25px rgba(22,140,255,0.5);
+        }
+
+        .hero p {
+            color: #8fa4b8;
+
+            font-size: 15px;
+
+            max-width: 560px;
+
+            margin: auto;
+
+            line-height: 1.8;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            display: flex;
+
+            justify-content: center;
+
+            margin: 10px auto 45px;
+
+            padding: 0 20px;
+        }
+
+        .search-box form {
+            display: flex;
+
+            width: 100%;
+
+            max-width: 570px;
+
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+
+            padding: 14px 19px;
+
+            border-radius: 30px;
+
+            border: 1px solid #1b344d;
+
+            outline: none;
+
+            background: #0b1119;
+
+            color: white;
+
+            font-family: 'Space Grotesk', sans-serif;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .search-box input::placeholder {
+            color: #71869a;
+        }
+
+        .search-box input:focus {
+            border-color: #168cff;
+
+            box-shadow:
+                0 0 0 3px rgba(22,140,255,0.12);
+        }
+
+        .search-box button {
+            border: none;
+
+            padding: 0 23px;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #168cff,
+                    #0059c9
+                );
+
+            color: white;
+
+            font-family: 'Space Grotesk', sans-serif;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .search-box button:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 0 25px rgba(22,140,255,0.4);
+        }
+
+        /* PRODUCTS */
+
+        .products-section {
+            padding: 20px 7% 80px;
+        }
+
+        .section-title {
+            text-align: center;
+
+            margin-bottom: 38px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+
+            font-size: 34px;
+
+            color: white;
+        }
+
+        .section-title p {
+            margin-top: 7px;
+
+            color: #71869a;
+
+            font-size: 13px;
+        }
+
+        .products-container {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(240px, 1fr));
+
+            gap: 25px;
+        }
+
+        /* PRODUCT CARD */
+
+        .product-card {
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(16,27,40,0.96),
+                    rgba(7,13,21,0.98)
+                );
+
+            border: 1px solid #162c41;
+
+            border-radius: 22px;
+
+            padding: 20px;
+
+            text-align: center;
+
+            box-shadow:
+                0 15px 40px rgba(0,0,0,0.35);
+
+            transition: 0.35s;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: "";
+
+            position: absolute;
+
+            width: 120px;
+            height: 120px;
+
+            background: #087cff;
+
+            filter: blur(80px);
+
+            opacity: 0.08;
+
+            top: -50px;
+            right: -50px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+
+            border-color: #168cff;
+
+            box-shadow:
+                0 20px 55px rgba(0,119,255,0.16),
+                0 0 25px rgba(0,119,255,0.08);
+        }
+
+        /* IMAGE */
+
+        .image-box {
+            width: 100%;
+
+            height: 210px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #142536,
+                    #080e16
+                );
+
+            border-radius: 17px;
+
+            margin-bottom: 18px;
+
+            border: 1px solid #162c41;
+        }
+
+        .product-card img {
+            width: 180px;
+
+            height: 180px;
+
+            object-fit: contain;
+
+            transition: 0.3s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .no-image {
+            color: #62778a;
+
+            font-size: 13px;
+        }
+
+        /* PRODUCT TEXT */
+
+        .product-card h3 {
+            font-family: 'Playfair Display', serif;
+
+            font-size: 21px;
+
+            color: white;
+
+            margin-bottom: 9px;
+        }
+
+        .price {
+            font-size: 21px;
+
+            font-weight: 700;
+
+            color: #168cff;
+
+            margin-bottom: 9px;
+
+            text-shadow:
+                0 0 15px rgba(22,140,255,0.25);
+        }
+
+        .description {
+            color: #8094a6;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            min-height: 40px;
+
+            margin-bottom: 8px;
+        }
+
+        .stock {
+            color: #61788b;
+
+            font-size: 12px;
+
+            margin-bottom: 17px;
+        }
+
+        /* CART BUTTON */
+
+        .cart-btn {
+            display: inline-block;
+
+            width: 100%;
+
+            padding: 12px;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #168cff,
+                    #0059c9
+                );
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            box-shadow:
+                0 8px 25px rgba(0,119,255,0.2);
+
+            transition: 0.3s;
+        }
+
+        .cart-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 10px 30px rgba(0,119,255,0.4);
+        }
+
+        /* EMPTY / NO SEARCH RESULT */
+
+        .empty {
+            grid-column: 1 / -1;
+
+            text-align: center;
+
+            padding: 70px 20px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(16,27,40,0.96),
+                    rgba(7,13,21,0.98)
+                );
+
+            border: 1px solid #162c41;
+
+            border-radius: 22px;
+
+            color: #71869a;
+        }
+
+        .empty h3 {
+            font-family: 'Playfair Display', serif;
+
+            color: white;
+
+            font-size: 27px;
+
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+
+            padding: 32px;
+
+            background: #03060a;
+
+            border-top: 1px solid #12263a;
+
+            color: #62788b;
+
+            font-size: 12px;
+        }
+
+        footer strong {
+            font-family: 'Playfair Display', serif;
+
+            color: #168cff;
+
+            font-size: 19px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            nav {
+                padding: 0 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .nav-links {
+                gap: 5px;
+            }
+
+            .nav-btn {
+                padding: 8px 10px;
+
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 60px 20px 45px;
+            }
+
+            .hero h1 {
+                font-size: 37px;
+            }
+
+            .products-section {
+                padding: 15px 5% 55px;
+            }
+
+            .search-box form {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                padding: 12px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            <span>🌙</span> Luna's Product
+        </div>
+
+        <div class="nav-links">
+
+            <a
+                href="{% url 'cart' %}"
+                class="nav-btn"
+            >
+                🛒 Cart
+            </a>
+
+            <a
+                href="{% url 'login' %}"
+                class="nav-btn"
+            >
+                Login
+            </a>
+
+            <a
+                href="{% url 'signup' %}"
+                class="nav-btn"
+            >
+                Sign Up
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-icon">
+            🌙
+        </div>
+
+        <h1>
+            Welcome to <span>Luna's Products</span>
+        </h1>
+
+        <p>
+            Discover beautiful products, thoughtfully selected
+            for your everyday moments. Simple, elegant and yours. ✦
+        </p>
+
+    </section>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <form
+            method="GET"
+            action="{% url 'home' %}"
+        >
+
+            <input
+                type="text"
+                name="search"
+                placeholder="🔍 Search products..."
+                value="{{ search_query }}"
+            >
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- PRODUCTS -->
+
+    <section class="products-section">
+
+        <div class="section-title">
+
+            <h2>
+                Our Collection
+            </h2>
+
+            {% if search_query %}
+
+            <p>
+                Search results for "{{ search_query }}"
+            </p>
+
+            {% else %}
+
+            <p>
+                Explore our latest collection ✦
+            </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="products-container">
+
+            {% for product in products %}
+
+            <div class="product-card">
+
+                <div class="image-box">
+
+                    {% if product.image %}
+
+                    <img
+                        src="{{ product.image.url }}"
+                        alt="{{ product.name }}"
+                    >
+
+                    {% else %}
+
+                    <div class="no-image">
+                        No image available
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <h3>
+                    {{ product.name }}
+                </h3>
+
+
+                <div class="price">
+                    ₹{{ product.price }}
+                </div>
+
+
+                <div class="description">
+                    {{ product.description }}
+                </div>
+
+
+                <div class="stock">
+                    Stock: {{ product.stock }}
+                </div>
+
+
+                <a
+                    href="{% url 'add_to_cart' product.id %}"
+                    class="cart-btn"
+                >
+                    Add to Cart 🛒
+                </a>
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty">
+
+                <h3>
+                    No products found 🔎
+                </h3>
+
+                {% if search_query %}
+
+                <p>
+                    "{{ search_query }}" product available illa.
+                    Vera product name search panni try pannu.
+                </p>
+
+                {% else %}
+
+                <p>
+                    Products will appear here once they are added.
+                </p>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <strong>
+            🌙 Luna's Product
+        </strong>
+
+        <br><br>
+
+        Simple · Elegant · Yours 🖤💙
+
+        <br><br>
+
+        © 2026 Luna's Product
+
+    </footer>
+
+</body>
+
+</html>
