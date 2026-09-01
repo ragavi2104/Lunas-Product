@@ -25,12 +25,8 @@ SECRET_KEY = 'django-insecure-tq4lpgbs%tjl#x9p!943b@u9vi=frk9u)kp@c-(13wyx=mg3i2
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = [
-    "lunas-product.onrender.com",
-    "localhost",
-    "127.0.0.1",
+ALLOWED_HOSTS = ["lunas-product.onrender.com", "localhost", "127.0.0.1"]
 ]
-
 
 # Application definition
 
